@@ -26,5 +26,6 @@ A Clinch account on the Clinch Pro plan or an active 14 day trial. Sign up at ht
 ## Support
 
 - Email: hello@getclinch.ai
+- Help: https://www.getclinch.ai/clinch-for-claude#support
 - Documentation: https://www.getclinch.ai/clinch-for-claude
 - Privacy policy: https://www.getclinch.ai/privacy

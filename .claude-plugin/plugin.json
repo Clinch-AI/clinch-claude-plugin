@@ -1,16 +1,27 @@
 {
   "name": "clinch",
-  "version": "1.3.2",
+  "displayName": "Clinch",
+  "version": "1.3.3",
   "description": "Competitive intelligence from Clinch inside Claude: battlecards, pricing history, pre-call briefs, win/loss logging, and guided workspace setup.",
   "author": {
     "name": "Clinch",
+    "email": "hello@getclinch.ai",
     "url": "https://www.getclinch.ai"
   },
   "homepage": "https://www.getclinch.ai/clinch-for-claude",
   "repository": "https://github.com/devintruefi/clinch-claude-plugin",
   "license": "MIT",
+  "keywords": [
+    "competitive-intelligence",
+    "battlecards",
+    "sales",
+    "win-loss",
+    "pricing",
+    "competitors"
+  ],
+  "icon": "./icon.png",
   "privacyPolicyUrl": "https://www.getclinch.ai/privacy",
   "termsOfServiceUrl": "https://www.getclinch.ai/terms",
   "documentationUrl": "https://www.getclinch.ai/clinch-for-claude",
-  "supportUrl": "mailto:hello@getclinch.ai"
+  "supportUrl": "https://www.getclinch.ai/clinch-for-claude#support"
 }
