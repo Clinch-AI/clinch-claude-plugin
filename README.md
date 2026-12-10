@@ -6,12 +6,13 @@ Competitive intelligence from [Clinch](https://www.getclinch.ai) inside Claude. 
 
 - **The Clinch connector**, a remote MCP server at https://www.getclinch.ai/api/mcp. You sign in with your Clinch account and approve read and write access.
 - **/clinch:setup**, a guided setup. It reads the sources you choose (your CRM, documents, email, Slack or call transcripts, through connectors you have already added to Claude), proposes competitors, rivalry notes and company profile text, and writes each one to Clinch only after you approve it.
-- **Five skills**:
+- **Six skills**:
   - clinch-pre-call-brief: a one-page brief before a competitive call.
   - clinch-post-call-capture: logs a deal outcome or competitor mention after a call.
   - clinch-deal-coach: your record against a competitor and what to say next.
   - clinch-import-from-crm: logs closed deals from the CRM connector you use.
   - clinch-onboard-workspace: fills a new Clinch workspace from your CRM, docs and transcripts.
+  - clinch-weekly-review: a five minute competitive agenda for a sales leader's weekly team meeting.
 
 ## Requirements
 
