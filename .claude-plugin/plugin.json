@@ -1,7 +1,7 @@
 {
   "name": "clinch",
   "displayName": "Clinch",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Competitive intelligence from Clinch inside Claude: battlecards, pricing history, pre-call briefs, win/loss logging, and guided workspace setup.",
   "author": {
     "name": "Clinch",

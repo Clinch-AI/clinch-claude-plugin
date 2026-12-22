@@ -1,14 +1,16 @@
 # Clinch for Claude
 
-Competitive intelligence from [Clinch](https://www.getclinch.ai) inside Claude. Ask what a competitor changed and when, read the current battlecard, check your team's win and loss record, prepare a one-page brief before a sales call, and log deal outcomes from your conversations. Answers come from your own Clinch workspace, not a web search.
+Competitive intelligence from [Clinch](https://www.getclinch.ai) inside Claude. Ask what a competitor changed and when, read the current battlecard, check your team's win and loss record, prepare a one-page brief before a sales call, answer a prospect who brought up a rival, see which open deals a rival's move touches, and log deal outcomes from your conversations. Answers come from your own Clinch workspace, not a web search.
 
 ## What it includes
 
 - **The Clinch connector**, a remote MCP server at https://www.getclinch.ai/api/mcp. You sign in with your Clinch account and approve read and write access.
 - **/clinch:setup**, a guided setup. It reads the sources you choose (your CRM, documents, email, Slack or call transcripts, through connectors you have already added to Claude), proposes competitors, rivalry notes and company profile text, and writes each one to Clinch only after you approve it.
-- **Six skills**:
+- **Eight skills**:
   - clinch-pre-call-brief: a one-page brief before a competitive call.
   - clinch-post-call-capture: logs a deal outcome or competitor mention after a call.
+  - clinch-objection-reply: the answer when a prospect brings up a competitor, with the source behind each claim.
+  - clinch-deals-at-risk: which open deals in your CRM a competitor's move touches, and what to send.
   - clinch-deal-coach: your record against a competitor and what to say next.
   - clinch-import-from-crm: logs closed deals from the CRM connector you use.
   - clinch-onboard-workspace: fills a new Clinch workspace from your CRM, docs and transcripts.
