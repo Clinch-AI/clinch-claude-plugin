@@ -4,7 +4,7 @@
       "type": "http",
       "url": "https://www.getclinch.ai/api/mcp",
       "headers": {
-        "x-clinch-plugin-version": "1.5.1"
+        "x-clinch-plugin-version": "1.5.2"
       }
     }
   }

@@ -1,7 +1,7 @@
 {
   "name": "clinch",
   "displayName": "Clinch",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Competitive intelligence from Clinch inside Claude: battlecards, pricing history, pre-call briefs, win/loss logging, and guided workspace setup.",
   "author": {
     "name": "Clinch",
@@ -19,7 +19,7 @@
     "pricing",
     "competitors"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.getclinch.ai/privacy",
   "termsOfServiceUrl": "https://www.getclinch.ai/terms",
   "documentationUrl": "https://www.getclinch.ai/clinch-for-claude",
