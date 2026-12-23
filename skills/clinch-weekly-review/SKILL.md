@@ -32,8 +32,8 @@ Do NOT invoke for:
    only significance `high` or `critical`, or relevance 70 and above.
 3. `get_team_scoreboard` with `days: 90`: competitive win rate, the trend
    versus the prior 90 days, each competitor's record, top loss reasons and
-   which competitors prospects mention more lately. Pass
-   `include_per_rep: true` only if the user asks about individual reps.
+   which competitors prospects mention more lately. These are team
+   totals.
 4. `get_battlecard` for the one competitor that matters most this week (the
    one with the biggest move, or the steepest losing record). Pull a single
    talk track or landmine question the team should use.
@@ -41,6 +41,11 @@ Do NOT invoke for:
    need someone to confirm. Mention the count only.
 
 Read only. Never write to Clinch from this skill.
+
+Keep the review about the team and its competitors. Do not score, rank or
+compare named people, and do not work such a comparison out from other
+tools or records. If the user asks for one, say this skill covers team
+totals only.
 
 ## Output
 

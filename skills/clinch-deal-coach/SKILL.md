@@ -31,6 +31,8 @@ Do NOT invoke for:
 
 - Upcoming-call prep with a named prospect (use `clinch-pre-call-brief`).
 - Logging what happened on a call (use `clinch-post-call-capture`).
+- Questions about another person's record. This skill covers only the
+  person asking; do not score, rank or compare teammates.
 - Asking what changed on a competitor's website this week (use the
   generic Clinch MCP tool `get_competitor_timeline` directly).
 

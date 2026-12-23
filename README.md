@@ -24,6 +24,7 @@ A Clinch account on the Clinch Pro plan or an active 14 day trial. Sign up at ht
 
 - Every tool call goes to Clinch at https://www.getclinch.ai/api/mcp with your sign-in token and an x-clinch-plugin-version header carrying this plugin's version number, so Clinch can tell you when a newer version is available. The plugin sends nothing anywhere else.
 - Reads return data from your own Clinch workspace. Writes (deal outcomes, competitor mentions, competitors, rivalry notes, company profile fields, battlecard feedback and briefs) are saved to that workspace, are visible to your teammates, and are recorded in an audit log. Claude asks before running the tools that can overwrite or delete data.
+- Win and loss numbers cover the whole team, or only the person asking. The plugin does not score, rank or compare named people.
 - The skills are instructions for Claude. They read your calendar, CRM, documents, email or transcripts only through connectors you added to Claude yourself, and only when you ask. The plugin contains no scripts, hooks or local servers.
 
 ## Support
