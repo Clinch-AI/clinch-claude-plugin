@@ -1,6 +1,6 @@
 # Clinch for Claude
 
-Competitive intelligence from [Clinch](https://www.getclinch.ai) inside Claude. Ask what a competitor changed and when, read the current battlecard, check your team's win and loss record, prepare a one-page brief before a sales call, answer a prospect who brought up a rival, see which open deals a rival's move touches, and log deal outcomes from your conversations. Answers come from your own Clinch workspace, not a web search.
+Competitive intelligence from [Clinch](https://www.getclinch.ai) inside Claude. Ask what a competitor changed and when, read the current battlecard, check your team's win and loss record, prepare a one-page brief before a sales call, answer a prospect who brought up a rival, see which open deals a rival's move touches, and log deal outcomes from your conversations. Answers come from your own Clinch workspace.
 
 ## What it includes
 

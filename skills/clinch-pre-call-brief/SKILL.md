@@ -1,6 +1,6 @@
 ---
 name: clinch-pre-call-brief
-description: Use this skill when the user is about to be on a sales call with a prospect and needs a one-page pre-call brief covering the prospect, the competitor in play, and what to say. Triggers on phrases like "I have a call in 20 min with Acme, they're evaluating us vs Klue", "prep me for a competitive call", "give me a quick brief on this deal", or when the user references an upcoming calendar event with a known prospect domain. Requires the Clinch custom connector with write scope.
+description: Use this skill when the user is about to be on a sales call with a prospect and needs a one-page pre-call brief covering the prospect, the competitor in play, and what to say. Triggers on phrases like "I have a call in 20 min with Acme, they're evaluating us vs Klue", "prep me for a competitive call", "give me a quick brief on this deal", or when the user references an upcoming calendar event with a known prospect domain. Requires the Clinch connector with write scope.
 ---
 
 # Clinch pre-call brief
@@ -97,7 +97,7 @@ Every brief should:
   (the brief content does this; if it does not, that is a sign the
   user's company_profile is incomplete; mention this gently and link
   them to /settings).
-- Surface the rep's own win/loss record against this competitor when
+- Show the rep's own win/loss record against this competitor when
   Clinch returned one. If they have not logged a deal against this
   competitor, do not invent numbers.
 

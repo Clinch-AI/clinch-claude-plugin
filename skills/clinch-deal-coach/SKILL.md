@@ -1,6 +1,6 @@
 ---
 name: clinch-deal-coach
-description: Use this skill when a sales rep asks a question about their own competitive performance or wants a live objection handler against a specific competitor. Triggers on phrases like "how am I doing against Klue?", "what's my win rate?", "what should I say when they push back on pricing vs Crayon?", "give me talk tracks for Klue", or "remind me what they have over us". Pulls the rep's personal win/loss numbers and the current battlecard so the answer is grounded in their data, not a guess. Requires the Clinch custom connector.
+description: Use this skill when a sales rep asks a question about their own competitive performance or wants a live objection handler against a specific competitor. Triggers on phrases like "how am I doing against Klue?", "what's my win rate?", "what should I say when they push back on pricing vs Crayon?", "give me talk tracks for Klue", or "remind me what they have over us". Pulls the rep's personal win/loss numbers and the current battlecard so the answer comes from their own data. Requires the Clinch connector.
 ---
 
 # Clinch deal coach
@@ -71,7 +71,7 @@ This skill is read-only and does not need the `write` scope.
    > / {losses}L ({win_rate}%). Best record vs {best_competitor}.
    > Worst vs {worst_competitor}.
 
-3. If a competitor was named, also surface their last outcome reason:
+3. If a competitor was named, also show their last outcome reason:
 
    > Your last loss vs {comp} cited: "{primary_reason}". Want me to
    > pull the current battlecard to coach on that objection?
@@ -89,7 +89,7 @@ This skill is read-only and does not need the `write` scope.
    use `talk_tracks` and `landmines`. For value framing, use
    `why_we_win` and `strengths`. For competitive parity questions,
    use `weaknesses`.
-3. Surface 1 to 3 specific lines the rep can actually say. Italicize
+3. Give 1 to 3 specific lines the rep can actually say. Italicize
    the verbatim lines, plain text for the supporting context. Match
    the magazine treatment of the Clinch dashboard.
 4. Offer to pull recent changes if relevant:
@@ -115,7 +115,7 @@ the talk tracks (the actual prep).
   `company_profile` is likely incomplete; mention this once and link
   to /settings.
 - Never recommend a tactic the battlecard does not support. If the rep
-  asks about a topic the battlecard does not cover, say so honestly
+  asks about a topic the battlecard does not cover, say so
   and offer to flag the gap with `flag_battlecard_section`.
 
 ## Composability

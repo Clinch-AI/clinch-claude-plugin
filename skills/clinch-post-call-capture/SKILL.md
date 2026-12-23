@@ -1,6 +1,6 @@
 ---
 name: clinch-post-call-capture
-description: Use this skill after a sales call to record what happened in Clinch. Triggers on phrases like "we lost that deal to Klue, integration concerns", "log this call", "I just got off with Acme, they mentioned Crayon on pricing", or when the user shares a call transcript and a competitor name appears in it. The skill writes back to Clinch via the log_deal_outcome and log_competitor_mention tools, so the rep does not have to open the dashboard. Requires the Clinch custom connector with write scope.
+description: Use this skill after a sales call to record what happened in Clinch. Triggers on phrases like "we lost that deal to Klue, integration concerns", "log this call", "I just got off with Acme, they mentioned Crayon on pricing", or when the user shares a call transcript and a competitor name appears in it. The skill writes back to Clinch via the log_deal_outcome and log_competitor_mention tools, so the rep does not have to open the dashboard. Requires the Clinch connector with write scope.
 ---
 
 # Clinch post-call capture
@@ -31,11 +31,11 @@ those belong to `clinch-deal-coach` and `clinch-pre-call-brief`.
 Read carefully through whatever the user shared (verbal summary, paste,
 or transcript). For each tracked competitor mentioned, capture:
 
-- **Was a deal closed?** If yes → use `log_deal_outcome`. If no → use
+- **Was a deal closed?** If yes, use `log_deal_outcome`. If no, use
   `log_competitor_mention`.
 - **For a closed deal**, the outcome must be one of `won`, `lost`,
   `no_decision`. The user's words map to these (e.g. "they went with
-  X" → `lost` to X; "stalled" → `no_decision`; "we won" → `won`).
+  X" is `lost` to X; "stalled" is `no_decision`; "we won" is `won`).
 - **The primary reason** must be the user's words. Quote when
   possible. Do not paraphrase reasons into something the user did not
   say.
@@ -87,7 +87,7 @@ Clinch blocks duplicates across the whole team, so if a teammate's run
 already logged this call the tool returns `duplicate: true`. Tell the user
 it was already recorded; that is not an error.
 
-Status quo and no decision losses are worth logging: they drive the close
+Status quo and no decision losses belong in the log too: they drive the close
 rate on the scoreboard. "They decided to stick with spreadsheets" is
 `outcome: "lost", loss_type: "status_quo"` with no competitor.
 
@@ -124,9 +124,9 @@ rate on the scoreboard. "They decided to stick with spreadsheets" is
 When the user has a meeting transcript connector (Krisp, Zoom, or any
 generic transcript paste), look for explicit phrasing patterns:
 
-- "we picked X over Y" → log_deal_outcome with outcome=lost against Y.
-- "they mentioned Y" → log_competitor_mention against Y.
-- "their main concern was {reason}" → use as primary_reason on the
+- "we picked X over Y": log_deal_outcome with outcome=lost against Y.
+- "they mentioned Y": log_competitor_mention against Y.
+- "their main concern was {reason}": use as primary_reason on the
   most recent outcome you're logging.
 
 Confirm parses with the user before writing; transcripts are messy and

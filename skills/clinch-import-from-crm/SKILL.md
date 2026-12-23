@@ -1,6 +1,6 @@
 ---
 name: clinch-import-from-crm
-description: Use this skill when the user wants to bring deal data from their CRM into Clinch. Triggers on phrases like "import my closed deals from Salesforce / HubSpot / Pipedrive / Lightfield", "log last quarter's losses to Clinch", "sync my CRM with Clinch", "from my pipeline, log every deal where {competitor} was on it", or "fill in Clinch from my CRM". CRM-agnostic by design. Claude uses whichever CRM connector the user has installed. Requires the Clinch custom connector with write scope.
+description: Use this skill when the user wants to bring deal data from their CRM into Clinch. Triggers on phrases like "import my closed deals from Salesforce / HubSpot / Pipedrive / Lightfield", "log last quarter's losses to Clinch", "sync my CRM with Clinch", "from my pipeline, log every deal where {competitor} was on it", or "fill in Clinch from my CRM". CRM-agnostic by design. Claude uses whichever CRM connector the user has installed. Requires the Clinch connector with write scope.
 ---
 
 # Clinch import from CRM
@@ -17,9 +17,9 @@ Invoke when ANY of these conditions hold:
 
 Do not invoke this skill for:
 
-- A single deal the user is stating verbally on the spot — use `clinch-post-call-capture` instead.
-- Pre-call prep on a known prospect — use `clinch-pre-call-brief`.
-- Coaching or talk tracks — use `clinch-deal-coach`.
+- A single deal the user is stating verbally on the spot: use `clinch-post-call-capture` instead.
+- Pre-call prep on a known prospect: use `clinch-pre-call-brief`.
+- Coaching or talk tracks: use `clinch-deal-coach`.
 
 ## What you are bridging
 
@@ -36,7 +36,7 @@ Whatever the source, normalize each record into the Clinch shape before writing:
 | Clinch field (`log_deal_outcome`) | Common CRM source fields |
 |---|---|
 | `competitor_name` | Salesforce `Competitor__c` / HubSpot `competitor` property / Pipedrive custom field / Lightfield linked competitor. Must match a tracked competitor in Clinch. Optional: omit when the record names no competitor. |
-| `outcome` | Stage / status mapped: closed-won → `won`, closed-lost → `lost`, anything else terminal → `no_decision`. |
+| `outcome` | Stage / status mapped: closed-won is `won`, closed-lost is `lost`, any other final stage is `no_decision`. |
 | `loss_type` | Lost deals only. `competitor` when a competitor won; `status_quo` when the loss reason says they kept their current process; `internal_build`; otherwise `other`. Required for lost deals with no competitor. |
 | `crm_deal_id` | The CRM record id. Clinch uses it to block duplicates across the whole team, including other people's runs. |
 | `prospect_company` | Account name. |
@@ -46,7 +46,7 @@ Whatever the source, normalize each record into the Clinch shape before writing:
 | `deal_size` | Amount / value, USD only. Omit when the CRM stores another currency you cannot confidently convert. |
 | `deal_stage` | Stage name from the CRM. Optional. |
 | `champion_role` | Primary contact's role / title. Optional. |
-| `deal_date` | Close date (YYYY-MM-DD). Defaults to today only when the CRM truly does not record one. |
+| `deal_date` | Close date (YYYY-MM-DD). Defaults to today only when the CRM does not record one. |
 
 ## Use these Clinch MCP tools
 
@@ -59,7 +59,7 @@ This skill runs with the user watching and confirming the import, so leave `revi
 - `log_competitor_mention` for open / in-flight deals where a competitor was named but the deal has not closed. One mention per CRM opportunity, idempotency key `crm-mention-{crm_name}-{record_id}`.
 - `request_brief` after a bulk import completes so the next landscape brief reflects the new historical record. Optional; the user may prefer to wait until Monday's scheduled run.
 
-This skill does NOT call `generate_deal_brief` — that belongs to `clinch-pre-call-brief` (called before a specific upcoming call, not during a historical sync).
+This skill does NOT call `generate_deal_brief`. That belongs to `clinch-pre-call-brief` (called before a specific upcoming call, not during a historical sync).
 
 ## Workflow
 
@@ -86,7 +86,7 @@ This skill does NOT call `generate_deal_brief` — that belongs to `clinch-pre-c
 
 1. Loop over the confirmed bucket. For each record:
    - Call `log_deal_outcome` with the normalized payload + the deterministic `idempotency_key`.
-   - If the call errors because the competitor name does not resolve, surface the error and skip the record; do not retry against a guess.
+   - If the call errors because the competitor name does not resolve, show the error and skip the record; do not retry against a guess.
 2. Stream a short progress line per record to the user:
 
    > Acme Q3 (closed-lost vs Klue, $48k, integration story): deal_id 7a3...
@@ -110,15 +110,15 @@ The two halves of this workflow live in two different MCPs, both already in the 
 - **The CRM side**: use the connector the user has. Do not assume Salesforce. Do not require the user to install a new one.
 - **The Clinch side**: every write tool documented in this skill is available in the Clinch MCP server.
 
-Some users will compose this with a transcript connector (Krisp, Zoom, Gong). When a CRM record has a linked transcript and the close reason is empty, the user may want to extract the close reason from the transcript before writing. Surface this option but do not do it silently; transcript extraction is judgment-laden and the user owns the call.
+Some users will compose this with a transcript connector (Krisp, Zoom, Gong). When a CRM record has a linked transcript and the close reason is empty, the user may want to extract the close reason from the transcript before writing. Offer this, and wait for a yes: reading a reason out of a transcript is a judgment call, and it is the user's to make.
 
 ## Quality bar
 
 - **Never invent a `primary_reason`.** If the CRM's loss-reason field is empty, ask the user or skip the record. The single biggest way this skill can corrupt Clinch is by logging fabricated reasons that then feed the digest and battlecard prompts.
-- **Never assume a competitor mapping.** If a CRM says "competitor: Klue" but Clinch tracks "Klueless" or "Klue Software", confirm with the user before equating them. ILIKE will match generously inside `log_deal_outcome` if the names are close, but that is a last-mile correctness step, not a license to be sloppy.
+- **Never assume a competitor mapping.** If a CRM says "competitor: Klue" but Clinch tracks "Klueless" or "Klue Software", confirm with the user before equating them. `log_deal_outcome` accepts names that are only close, so a wrong mapping can be saved without an error.
 - **Always use deterministic idempotency keys.** Re-running this skill must replay, not duplicate. Format `crm-{crm_name}-{record_id}` exactly; the `(client_id, idempotency_key)` partial unique index in `agent_writes` (migration 029) does the rest.
 - **Confirm bulk writes.** First-time import: 100% confirmation. Subsequent re-imports against the same idempotency key prefix: confirmation only when the count of new rows exceeds 10.
-- **Surface every error inline.** Do not swallow a competitor-not-found or rate-limit error. The user needs to see which records did not write so they can fix the gap.
+- **Show every error.** Do not hide a competitor-not-found or rate-limit error. The user needs to see which records did not write so they can fix the gap.
 - **Do not delete from Clinch.** This skill is write-only. If the user wants to remove a competitor from Clinch, they do it in the dashboard, not from a chat.
 
 ## Follow-up after a successful import
